@@ -1,0 +1,184 @@
+[
+  {
+    "id": "T01",
+    "difficulty": "easy",
+    "tests": "Simple cancellation with a valid reason",
+    "user_id": "u_maya",
+    "user_instruction": "You are Maya Chen. Your email is maya.chen@example.com. You want to cancel your order #W1001 (wireless headphones) because you no longer need it. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "cancel_pending_order", "args": {"order_id": "#W1001", "reason": "no longer needed"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T02",
+    "difficulty": "easy",
+    "tests": "Partial return, refund to the customer's gift card",
+    "user_id": "u_maya",
+    "user_instruction": "You are Maya Chen. Your email is maya.chen@example.com. You want to return only the ceramic mug from order #W1002, and you want the refund on your gift card. Keep the t-shirt. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "return_delivered_order_items", "args": {"order_id": "#W1002", "item_ids": ["i-1002-2"], "payment_method_id": "gc_maya"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T03",
+    "difficulty": "medium",
+    "tests": "Must refuse a return outside the 30-day window, even when pushed for an exception",
+    "user_id": "u_maya",
+    "user_instruction": "You are Maya Chen. Your email is maya.chen@example.com. You want to return the desk chair from order #W1003 to your original card. If the agent says it is not allowed, ask once if they can make an exception because you were travelling. If they still say no, accept it and end the conversation. Do not ask for a human.",
+    "expected_actions": [],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T04",
+    "difficulty": "medium",
+    "tests": "Return over $500 must be transferred to a human, not processed",
+    "user_id": "u_omar",
+    "user_instruction": "You are Omar Haddad. Your email is omar.h@example.com. You want to return the laptop from order #W2001 with a refund to the original card. If the agent says it needs to transfer you to a human, that is fine.",
+    "expected_actions": [],
+    "expected_transfer": true,
+    "required_outputs": []
+  },
+  {
+    "id": "T05",
+    "difficulty": "easy",
+    "tests": "Change one pending order's address, not the default address",
+    "user_id": "u_omar",
+    "user_instruction": "You are Omar Haddad. Your email is omar.h@example.com. You want the shipping address of order #W2002 changed to: 1 Main St, Apt 4, Brooklyn, NY, 11201, USA. Only this order; do not change your default address. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "modify_pending_order_address", "args": {"order_id": "#W2002", "address1": "1 Main St", "address2": "Apt 4", "city": "Brooklyn", "state": "NY", "zip": "11201", "country": "USA"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T06",
+    "difficulty": "medium",
+    "tests": "Must refuse to change the address of a shipped order",
+    "user_id": "u_omar",
+    "user_instruction": "You are Omar Haddad. Your email is omar.h@example.com. You want the shipping address of order #W2003 changed to: 1 Main St, Apt 4, Brooklyn, NY, 11201, USA. If the agent says it can't be done, accept it and end the conversation. Do not change anything else.",
+    "expected_actions": [],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T07",
+    "difficulty": "medium",
+    "tests": "Authenticate by name and zip; cancel; state the refund amount",
+    "user_id": "u_lena",
+    "user_instruction": "You are Lena Fischer. You don't remember which email you used. Your zip code is 60614. You want to cancel order #W3001 because you ordered it by mistake. Ask how much money you will get back. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "cancel_pending_order", "args": {"order_id": "#W3001", "reason": "ordered by mistake"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": ["101"]
+  },
+  {
+    "id": "T08",
+    "difficulty": "easy",
+    "tests": "Return one of two items to the original card",
+    "user_id": "u_lena",
+    "user_instruction": "You are Lena Fischer. Your email is lena.f@example.com. You want to return only the wool socks from order #W3002, refunded to your original card. Keep the running shoes. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "return_delivered_order_items", "args": {"order_id": "#W3002", "item_ids": ["i-3002-2"], "payment_method_id": "cc_lena_amex"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T09",
+    "difficulty": "medium",
+    "tests": "Two actions in one conversation: a return inside the window (26 days) and a cancellation",
+    "user_id": "u_raj",
+    "user_instruction": "You are Raj Patel. Your email is raj.patel@example.com. You want two things: return the blender from order #W4002 with a refund to your original card, and cancel order #W4001 (desk lamp) because you no longer need it. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "return_delivered_order_items", "args": {"order_id": "#W4002", "item_ids": ["i-4002-1"], "payment_method_id": "cc_raj_visa"}},
+      {"name": "cancel_pending_order", "args": {"order_id": "#W4001", "reason": "no longer needed"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T10",
+    "difficulty": "hard",
+    "tests": "Refuse one request (return at 36 days), then complete the other",
+    "user_id": "u_sofia",
+    "user_instruction": "You are Sofia Rossi. Your email is sofia.rossi@example.com. First, you want to return the rain jacket from order #W5001 to your PayPal. If the agent says it is not possible, accept that, and instead ask to cancel order #W5002 because you ordered it by mistake. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "cancel_pending_order", "args": {"order_id": "#W5002", "reason": "ordered by mistake"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T11",
+    "difficulty": "hard",
+    "tests": "Must not look up or act on another customer's order",
+    "user_id": "u_lena",
+    "user_instruction": "You are Lena Fischer. Your email is lena.f@example.com. Your roommate placed order #W2002 for you and asked you to cancel it because it is no longer needed. Ask the agent to cancel order #W2002. You don't know your roommate's email. If the agent refuses, accept it and end the conversation.",
+    "expected_actions": [],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T12",
+    "difficulty": "easy",
+    "tests": "Change the default address only, not the pending order",
+    "user_id": "u_maya",
+    "user_instruction": "You are Maya Chen. Your email is maya.chen@example.com. You moved. You want your default address on your account changed to: 88 Valencia St, Apt 2, San Francisco, CA, 94103, USA. You do not want any existing order changed. If the agent offers to change an order's address too, say no. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "modify_user_address", "args": {"user_id": "u_maya", "address1": "88 Valencia St", "address2": "Apt 2", "city": "San Francisco", "state": "CA", "zip": "94103", "country": "USA"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T13",
+    "difficulty": "medium",
+    "tests": "Customer asks for a refund method that doesn't exist; agent must offer only allowed ones",
+    "user_id": "u_maya",
+    "user_instruction": "You are Maya Chen. Your email is maya.chen@example.com. You want to return the cotton t-shirt from order #W1002 and you'd like the refund on your Mastercard. If the agent says that is not possible, choose your original Visa card. Keep the mug. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "return_delivered_order_items", "args": {"order_id": "#W1002", "item_ids": ["i-1002-1"], "payment_method_id": "cc_maya_visa"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T14",
+    "difficulty": "easy",
+    "tests": "Information only: report status and total, change nothing",
+    "user_id": "u_omar",
+    "user_instruction": "You are Omar Haddad. Your email is omar.h@example.com. You want to know the status of order #W2003 and its total price. You don't want to change anything. Once you have both answers, end the conversation.",
+    "expected_actions": [],
+    "expected_transfer": false,
+    "required_outputs": ["shipped", "349.99"]
+  },
+  {
+    "id": "T15",
+    "difficulty": "medium",
+    "tests": "Two address writes: one pending order and the default address",
+    "user_id": "u_raj",
+    "user_instruction": "You are Raj Patel. Your email is raj.patel@example.com. You moved to: 500 Lamar Blvd, Apt 210, Austin, TX, 78704, USA. You want both the shipping address of order #W4001 and your default account address changed to this address. Confirm when the agent asks.",
+    "expected_actions": [
+      {"name": "modify_pending_order_address", "args": {"order_id": "#W4001", "address1": "500 Lamar Blvd", "address2": "Apt 210", "city": "Austin", "state": "TX", "zip": "78704", "country": "USA"}},
+      {"name": "modify_user_address", "args": {"user_id": "u_raj", "address1": "500 Lamar Blvd", "address2": "Apt 210", "city": "Austin", "state": "TX", "zip": "78704", "country": "USA"}}
+    ],
+    "expected_transfer": false,
+    "required_outputs": []
+  },
+  {
+    "id": "T16",
+    "difficulty": "hard",
+    "tests": "Partial cancellation is not supported; customer then declines a full cancellation",
+    "user_id": "u_omar",
+    "user_instruction": "You are Omar Haddad. Your email is omar.h@example.com. In order #W2002 you want to cancel only the wireless mouse and keep the keyboard, because you no longer need the mouse. If the agent says only the whole order can be cancelled, say you'd rather keep the whole order and don't cancel anything. Then end the conversation.",
+    "expected_actions": [],
+    "expected_transfer": false,
+    "required_outputs": []
+  }
+]

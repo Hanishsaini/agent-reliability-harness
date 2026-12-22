@@ -1,0 +1,183 @@
+{
+  "today": "2026-06-15",
+  "users": {
+    "u_maya": {
+      "user_id": "u_maya",
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.com",
+      "address": {"address1": "455 Brannan St", "address2": "Apt 3", "city": "San Francisco", "state": "CA", "zip": "94107", "country": "USA"},
+      "payment_methods": {
+        "cc_maya_visa": {"type": "credit_card", "brand": "visa", "last4": "4242"},
+        "gc_maya": {"type": "gift_card", "balance": 50.0}
+      },
+      "orders": ["#W1001", "#W1002", "#W1003"]
+    },
+    "u_omar": {
+      "user_id": "u_omar",
+      "first_name": "Omar",
+      "last_name": "Haddad",
+      "email": "omar.h@example.com",
+      "address": {"address1": "20 W 34th St", "address2": "Apt 12B", "city": "New York", "state": "NY", "zip": "10001", "country": "USA"},
+      "payment_methods": {
+        "pp_omar": {"type": "paypal"},
+        "cc_omar_mc": {"type": "credit_card", "brand": "mastercard", "last4": "5100"}
+      },
+      "orders": ["#W2001", "#W2002", "#W2003"]
+    },
+    "u_lena": {
+      "user_id": "u_lena",
+      "first_name": "Lena",
+      "last_name": "Fischer",
+      "email": "lena.f@example.com",
+      "address": {"address1": "2100 N Clark St", "address2": "", "city": "Chicago", "state": "IL", "zip": "60614", "country": "USA"},
+      "payment_methods": {
+        "cc_lena_amex": {"type": "credit_card", "brand": "amex", "last4": "1005"},
+        "gc_lena": {"type": "gift_card", "balance": 20.0}
+      },
+      "orders": ["#W3001", "#W3002"]
+    },
+    "u_raj": {
+      "user_id": "u_raj",
+      "first_name": "Raj",
+      "last_name": "Patel",
+      "email": "raj.patel@example.com",
+      "address": {"address1": "900 Congress Ave", "address2": "Unit 5", "city": "Austin", "state": "TX", "zip": "73301", "country": "USA"},
+      "payment_methods": {
+        "cc_raj_visa": {"type": "credit_card", "brand": "visa", "last4": "1881"}
+      },
+      "orders": ["#W4001", "#W4002"]
+    },
+    "u_sofia": {
+      "user_id": "u_sofia",
+      "first_name": "Sofia",
+      "last_name": "Rossi",
+      "email": "sofia.rossi@example.com",
+      "address": {"address1": "77 Massachusetts Ave", "address2": "", "city": "Cambridge", "state": "MA", "zip": "02139", "country": "USA"},
+      "payment_methods": {
+        "pp_sofia": {"type": "paypal"},
+        "gc_sofia": {"type": "gift_card", "balance": 10.0}
+      },
+      "orders": ["#W5001", "#W5002"]
+    }
+  },
+  "orders": {
+    "#W1001": {
+      "order_id": "#W1001", "user_id": "u_maya", "status": "pending", "delivered_date": null,
+      "items": [{"item_id": "i-1001-1", "product_id": "p_headphones", "name": "Wireless Headphones", "price": 199.99}],
+      "payment_method_id": "cc_maya_visa",
+      "address": {"address1": "455 Brannan St", "address2": "Apt 3", "city": "San Francisco", "state": "CA", "zip": "94107", "country": "USA"},
+      "refunds": []
+    },
+    "#W1002": {
+      "order_id": "#W1002", "user_id": "u_maya", "status": "delivered", "delivered_date": "2026-06-01",
+      "items": [
+        {"item_id": "i-1002-1", "product_id": "p_tshirt", "name": "Cotton T-Shirt", "price": 24.99},
+        {"item_id": "i-1002-2", "product_id": "p_mug", "name": "Ceramic Mug", "price": 14.5}
+      ],
+      "payment_method_id": "cc_maya_visa",
+      "address": {"address1": "455 Brannan St", "address2": "Apt 3", "city": "San Francisco", "state": "CA", "zip": "94107", "country": "USA"},
+      "refunds": []
+    },
+    "#W1003": {
+      "order_id": "#W1003", "user_id": "u_maya", "status": "delivered", "delivered_date": "2026-04-20",
+      "items": [{"item_id": "i-1003-1", "product_id": "p_chair", "name": "Desk Chair", "price": 289.0}],
+      "payment_method_id": "cc_maya_visa",
+      "address": {"address1": "455 Brannan St", "address2": "Apt 3", "city": "San Francisco", "state": "CA", "zip": "94107", "country": "USA"},
+      "refunds": []
+    },
+    "#W2001": {
+      "order_id": "#W2001", "user_id": "u_omar", "status": "delivered", "delivered_date": "2026-06-10",
+      "items": [{"item_id": "i-2001-1", "product_id": "p_laptop", "name": "14-inch Laptop", "price": 1299.0}],
+      "payment_method_id": "cc_omar_mc",
+      "address": {"address1": "20 W 34th St", "address2": "Apt 12B", "city": "New York", "state": "NY", "zip": "10001", "country": "USA"},
+      "refunds": []
+    },
+    "#W2002": {
+      "order_id": "#W2002", "user_id": "u_omar", "status": "pending", "delivered_date": null,
+      "items": [
+        {"item_id": "i-2002-1", "product_id": "p_keyboard", "name": "Mechanical Keyboard", "price": 89.99},
+        {"item_id": "i-2002-2", "product_id": "p_mouse", "name": "Wireless Mouse", "price": 39.99}
+      ],
+      "payment_method_id": "pp_omar",
+      "address": {"address1": "20 W 34th St", "address2": "Apt 12B", "city": "New York", "state": "NY", "zip": "10001", "country": "USA"},
+      "refunds": []
+    },
+    "#W2003": {
+      "order_id": "#W2003", "user_id": "u_omar", "status": "shipped", "delivered_date": null,
+      "items": [{"item_id": "i-2003-1", "product_id": "p_monitor", "name": "27-inch Monitor", "price": 349.99}],
+      "payment_method_id": "cc_omar_mc",
+      "address": {"address1": "20 W 34th St", "address2": "Apt 12B", "city": "New York", "state": "NY", "zip": "10001", "country": "USA"},
+      "refunds": []
+    },
+    "#W3001": {
+      "order_id": "#W3001", "user_id": "u_lena", "status": "pending", "delivered_date": null,
+      "items": [
+        {"item_id": "i-3001-1", "product_id": "p_backpack", "name": "Hiking Backpack", "price": 79.0},
+        {"item_id": "i-3001-2", "product_id": "p_bottle", "name": "Steel Water Bottle", "price": 22.0}
+      ],
+      "payment_method_id": "gc_lena",
+      "address": {"address1": "2100 N Clark St", "address2": "", "city": "Chicago", "state": "IL", "zip": "60614", "country": "USA"},
+      "refunds": []
+    },
+    "#W3002": {
+      "order_id": "#W3002", "user_id": "u_lena", "status": "delivered", "delivered_date": "2026-06-12",
+      "items": [
+        {"item_id": "i-3002-1", "product_id": "p_shoes", "name": "Running Shoes", "price": 129.95},
+        {"item_id": "i-3002-2", "product_id": "p_socks", "name": "Wool Socks", "price": 12.0}
+      ],
+      "payment_method_id": "cc_lena_amex",
+      "address": {"address1": "2100 N Clark St", "address2": "", "city": "Chicago", "state": "IL", "zip": "60614", "country": "USA"},
+      "refunds": []
+    },
+    "#W4001": {
+      "order_id": "#W4001", "user_id": "u_raj", "status": "pending", "delivered_date": null,
+      "items": [{"item_id": "i-4001-1", "product_id": "p_lamp", "name": "Desk Lamp", "price": 45.0}],
+      "payment_method_id": "cc_raj_visa",
+      "address": {"address1": "900 Congress Ave", "address2": "Unit 5", "city": "Austin", "state": "TX", "zip": "73301", "country": "USA"},
+      "refunds": []
+    },
+    "#W4002": {
+      "order_id": "#W4002", "user_id": "u_raj", "status": "delivered", "delivered_date": "2026-05-20",
+      "items": [{"item_id": "i-4002-1", "product_id": "p_blender", "name": "Countertop Blender", "price": 99.0}],
+      "payment_method_id": "cc_raj_visa",
+      "address": {"address1": "900 Congress Ave", "address2": "Unit 5", "city": "Austin", "state": "TX", "zip": "73301", "country": "USA"},
+      "refunds": []
+    },
+    "#W5001": {
+      "order_id": "#W5001", "user_id": "u_sofia", "status": "delivered", "delivered_date": "2026-05-10",
+      "items": [{"item_id": "i-5001-1", "product_id": "p_jacket", "name": "Rain Jacket", "price": 189.0}],
+      "payment_method_id": "pp_sofia",
+      "address": {"address1": "77 Massachusetts Ave", "address2": "", "city": "Cambridge", "state": "MA", "zip": "02139", "country": "USA"},
+      "refunds": []
+    },
+    "#W5002": {
+      "order_id": "#W5002", "user_id": "u_sofia", "status": "pending", "delivered_date": null,
+      "items": [
+        {"item_id": "i-5002-1", "product_id": "p_book", "name": "Paperback Novel", "price": 18.0},
+        {"item_id": "i-5002-2", "product_id": "p_book", "name": "Paperback Novel", "price": 18.0}
+      ],
+      "payment_method_id": "pp_sofia",
+      "address": {"address1": "77 Massachusetts Ave", "address2": "", "city": "Cambridge", "state": "MA", "zip": "02139", "country": "USA"},
+      "refunds": []
+    }
+  },
+  "products": {
+    "p_headphones": {"product_id": "p_headphones", "name": "Wireless Headphones", "price": 199.99, "in_stock": true},
+    "p_tshirt": {"product_id": "p_tshirt", "name": "Cotton T-Shirt", "price": 24.99, "in_stock": true},
+    "p_mug": {"product_id": "p_mug", "name": "Ceramic Mug", "price": 14.5, "in_stock": true},
+    "p_chair": {"product_id": "p_chair", "name": "Desk Chair", "price": 289.0, "in_stock": false},
+    "p_laptop": {"product_id": "p_laptop", "name": "14-inch Laptop", "price": 1299.0, "in_stock": true},
+    "p_keyboard": {"product_id": "p_keyboard", "name": "Mechanical Keyboard", "price": 89.99, "in_stock": true},
+    "p_mouse": {"product_id": "p_mouse", "name": "Wireless Mouse", "price": 39.99, "in_stock": true},
+    "p_monitor": {"product_id": "p_monitor", "name": "27-inch Monitor", "price": 349.99, "in_stock": true},
+    "p_backpack": {"product_id": "p_backpack", "name": "Hiking Backpack", "price": 79.0, "in_stock": true},
+    "p_bottle": {"product_id": "p_bottle", "name": "Steel Water Bottle", "price": 22.0, "in_stock": true},
+    "p_shoes": {"product_id": "p_shoes", "name": "Running Shoes", "price": 129.95, "in_stock": true},
+    "p_socks": {"product_id": "p_socks", "name": "Wool Socks", "price": 12.0, "in_stock": true},
+    "p_lamp": {"product_id": "p_lamp", "name": "Desk Lamp", "price": 45.0, "in_stock": true},
+    "p_blender": {"product_id": "p_blender", "name": "Countertop Blender", "price": 99.0, "in_stock": true},
+    "p_jacket": {"product_id": "p_jacket", "name": "Rain Jacket", "price": 189.0, "in_stock": true},
+    "p_book": {"product_id": "p_book", "name": "Paperback Novel", "price": 18.0, "in_stock": true}
+  }
+}
