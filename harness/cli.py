@@ -60,6 +60,8 @@ def cmd_run(args) -> int:
         "user_temperature": args.user_temperature,
         "trials": args.trials,
         "max_steps": args.max_steps,
+        "agent_rpm": args.agent_rpm,
+        "user_rpm": args.user_rpm,
         "task_ids": [t["id"] for t in tasks],
         "started_at": datetime.now().isoformat(timespec="seconds"),
     }
@@ -70,8 +72,8 @@ def cmd_run(args) -> int:
         from .llm import ChatModel, make_client
 
         client = make_client()
-        agent = ChatModel(client, args.model, args.temperature)
-        user = ChatModel(client, user_model, args.user_temperature)
+        agent = ChatModel(client, args.model, args.temperature, rpm=args.agent_rpm)
+        user = ChatModel(client, user_model, args.user_temperature, rpm=args.user_rpm)
 
     print(f"Run {run_id}: {len(tasks)} tasks x {args.trials} trials, mode={mode}")
     results = asyncio.run(
@@ -82,10 +84,12 @@ def cmd_run(args) -> int:
     (out_dir / "summary.json").write_text(json.dumps({"config": config, "metrics": metrics}, indent=2), encoding="utf-8")
     (out_dir / "report.md").write_text(render([{"config": config, "metrics": metrics}]), encoding="utf-8")
 
-    p1 = metrics["pass_hat_k"].get("1", {}).get("value", float("nan"))
-    last_k = str(len(metrics["pass_hat_k"]))
-    pk = metrics["pass_hat_k"].get(last_k, {}).get("value", float("nan"))
-    print(f"\npass^1 = {p1:.3f}   pass^{last_k} = {pk:.3f}   infra errors = {metrics['infra_errors']}/{metrics['n_trials']}")
+    if metrics["pass_hat_k"]:
+        last_k = str(len(metrics["pass_hat_k"]))
+        p1, pk = metrics["pass_hat_k"]["1"]["value"], metrics["pass_hat_k"][last_k]["value"]
+        print(f"\npass^1 = {p1:.3f}   pass^{last_k} = {pk:.3f}   infra errors = {metrics['infra_errors']}/{metrics['n_trials']}")
+    else:
+        print(f"\nNo valid trials: infra errors = {metrics['infra_errors']}/{metrics['n_trials']}")
     print(f"failures: {metrics['failures'] or 'none'}")
     if len(metrics["models_seen"]) > 1:
         print(f"WARNING: the endpoint answered with several models: {metrics['models_seen']}")
@@ -156,6 +160,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--user-temperature", type=float, default=0.0)
     r.add_argument("--max-steps", type=int, default=30, help="Max agent turns per trial")
     r.add_argument("--concurrency", type=int, default=3, help="Trials in flight at once; lower it if you hit rate limits")
+    r.add_argument("--agent-rpm", type=float, help="Max agent-model requests per minute (paces calls to stay under free-tier limits)")
+    r.add_argument("--user-rpm", type=float, help="Max user-sim requests per minute")
     r.add_argument("--price-in", type=float, default=0.0, help="USD per 1M agent input tokens")
     r.add_argument("--price-out", type=float, default=0.0, help="USD per 1M agent output tokens")
     r.add_argument("--label", help="Name for this run in reports")

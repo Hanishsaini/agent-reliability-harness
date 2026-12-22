@@ -23,12 +23,52 @@ def make_client(base_url: str | None = None, api_key: str | None = None, timeout
     return AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=2)
 
 
+class RateLimiter:
+    """Spaces calls at least 60/rpm seconds apart. Shared by every trial using the same model.
+
+    Free-tier routers (e.g. FreeLLMAPI) may pause a provider key for ~24h after a
+    single upstream 429, so staying under the limit matters more than backing off.
+    """
+
+    def __init__(self, rpm: float | None):
+        self.interval = 60.0 / rpm if rpm else 0.0
+        self._next = 0.0
+        self._lock = asyncio.Lock()
+
+    async def wait(self) -> None:
+        if not self.interval:
+            return
+        async with self._lock:
+            now = time.monotonic()
+            delay = self._next - now
+            self._next = max(now, self._next) + self.interval
+        if delay > 0:
+            await asyncio.sleep(delay)
+
+
+_limiters: dict[str, RateLimiter] = {}
+
+
+def limiter_for(model: str, rpm: float | None) -> RateLimiter:
+    if model not in _limiters:
+        _limiters[model] = RateLimiter(rpm)
+    return _limiters[model]
+
+
 class ChatModel:
-    def __init__(self, client: AsyncOpenAI, model: str, temperature: float = 0.0, max_tokens: int | None = None):
+    def __init__(
+        self,
+        client: AsyncOpenAI,
+        model: str,
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        rpm: float | None = None,
+    ):
         self.client = client
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
+        self.limiter = limiter_for(model, rpm)
 
     async def complete(self, messages: list[dict], tools: list[dict] | None = None):
         """Returns (message, usage) where usage = {prompt, completion, seconds, model}.
@@ -44,6 +84,7 @@ class ChatModel:
 
         last_error: Exception | None = None
         for attempt in range(RATE_LIMIT_RETRIES):
+            await self.limiter.wait()
             t0 = time.perf_counter()
             try:
                 resp = await self.client.chat.completions.create(**kwargs)

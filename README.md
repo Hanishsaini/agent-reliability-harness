@@ -25,6 +25,9 @@ uv run harness run --model noop --trials 3     # the "do nothing" floor
 # A real run: 16 tasks x 5 trials
 uv run harness run --model <agent-model> --user-model <fixed-user-model> --trials 5
 
+# On free tiers, pace calls to stay under provider limits
+uv run harness run --model <m> --user-model <u> --trials 3 --concurrency 1 --agent-rpm 4 --user-rpm 4
+
 # Compare runs
 uv run harness report runs/<run-a> runs/<run-b> -o reports/comparison.md
 
@@ -105,7 +108,15 @@ Each run writes `runs/<run_id>/`:
 
 ## Findings
 
-_To be filled in after the first comparison runs._
+_Model comparison results to be added here._
+
+### Engineering notes from the first live runs
+
+These came out of running the harness against a free OpenAI-compatible router (FreeLLMAPI) before any model comparison. Each one changed the harness.
+
+1. **Model aliases are silently substituted.** Requests for `claude-haiku-4-5` and `claude-sonnet-4-5` were answered by `openai/gpt-oss-20b` and a Nemotron model, and the substitute changed between calls. A leaderboard built on the requested name would be wrong. The harness now records the model name the server reports on every call and flags runs with more than one.
+2. **The user simulator causes false failures.** In an early run, the simulated customer wrote "Yes, please cancel it. Goodbye" and ended the chat in the same message, so the agent never got to act on the confirmation and the trial was scored as an agent failure. Fixes: the simulator prompt forbids ending the chat in the same message as a confirmation, and if it does anyway, the agent gets one last turn. A regression test covers it.
+3. **On free tiers, a single 429 can cost a day.** The router pauses a provider key for about 24 hours after one upstream rate-limit error, so backing off after the error is too late. The harness now paces calls per model (`--agent-rpm`, `--user-rpm`), fails fast on long outages instead of retrying for minutes, and aborts a run after 3 infra errors in a row so it doesn't burn quota for nothing. Infra errors are never counted as agent failures.
 
 ## Layout
 

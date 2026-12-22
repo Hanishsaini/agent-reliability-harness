@@ -227,3 +227,18 @@ def test_infra_error_is_recorded():
     task = TASKS[0]
     r = asyncio.run(run_llm_trial(task, 0, Boom(), Boom(), 30, META))
     assert r["failure"] == "infra_error" and not r["success"]
+
+
+def test_rate_limiter_spaces_calls():
+    import time
+
+    from harness.llm import RateLimiter
+
+    async def go():
+        lim = RateLimiter(rpm=600)  # 0.1 s apart
+        t0 = time.monotonic()
+        for _ in range(4):
+            await lim.wait()
+        return time.monotonic() - t0
+
+    assert asyncio.run(go()) >= 0.29
